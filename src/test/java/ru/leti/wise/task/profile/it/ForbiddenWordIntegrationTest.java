@@ -9,12 +9,17 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import ru.leti.wise.task.profile.model.ForbiddenWord;
+import ru.leti.wise.task.profile.model.Role;
 import ru.leti.wise.task.profile.repository.ForbiddenWordRepository;
+import ru.leti.wise.task.profile.repository.ProfileRepository;
 
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.grpc.server.port=0")
 @Testcontainers
 public class ForbiddenWordIntegrationTest {
 
@@ -24,6 +29,21 @@ public class ForbiddenWordIntegrationTest {
 
     @Autowired
     private ForbiddenWordRepository forbiddenWordRepository;
+
+    @Autowired
+    private ProfileRepository profileRepository;
+
+    @Test
+    public void testSystemProfileCreatedByLiquibase() {
+        var profile = profileRepository.findById(UUID.fromString("00000000-0000-0000-0000-000000000000"))
+                .orElseThrow();
+
+        assertEquals("System", profile.getFirstName());
+        assertEquals("Wise", profile.getLastName());
+        assertEquals("Task", profile.getPatronymic());
+        assertEquals(Role.AUTHOR, profile.getProfileRole());
+        assertEquals("system@wise-task.local", profile.getEmail());
+    }
 
     @Test
     @Transactional

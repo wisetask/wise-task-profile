@@ -118,6 +118,7 @@ public class ProfileGrpcService extends ProfileServiceImplBase {
 
         @GrpcExceptionHandler
         public StatusException handleBusinessException(BusinessException e) {
+            log.warn("gRPC business error: message={}", e.getMessage());
             Status status = grpcErrorHandler.processError(e);
             return status.asException();
         }

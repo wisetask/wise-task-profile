@@ -7,4 +7,5 @@
     <include file="v2.0_01-add-external-flag-to-profile.xml" relativeToChangelogFile="true"/>
     <include file="v2.0_02-create-forbidden-words-table.xml" relativeToChangelogFile="true"/>
     <include file="v2.0_03-add-new-profile-fields.xml" relativeToChangelogFile="true"/>
+    <include file="v2.0_04-create-system-profile.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
