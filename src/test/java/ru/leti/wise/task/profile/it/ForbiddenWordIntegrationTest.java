@@ -10,9 +10,11 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import ru.leti.wise.task.profile.model.ForbiddenWord;
 import ru.leti.wise.task.profile.model.Role;
+import ru.leti.wise.task.profile.model.RoleMappingEntity;
 import ru.leti.wise.task.profile.repository.ForbiddenWordRepository;
 import ru.leti.wise.task.profile.repository.ProfileRepository;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -41,7 +43,10 @@ public class ForbiddenWordIntegrationTest {
         assertEquals("System", profile.getFirstName());
         assertEquals("Wise", profile.getLastName());
         assertEquals("Task", profile.getPatronymic());
-        assertEquals(Role.AUTHOR, profile.getProfileRole());
+        assertEquals(
+            List.of(Role.AUTHOR),
+            profile.getRoles().stream().map(RoleMappingEntity::getRole).toList()
+        );
         assertEquals("system@wise-task.local", profile.getEmail());
     }
 

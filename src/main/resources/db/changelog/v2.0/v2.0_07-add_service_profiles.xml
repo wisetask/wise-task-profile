@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="add_service_profiles" author="Renonr">
+        <sql>
+            INSERT INTO profile (
+                id,
+                email,
+                first_name,
+                last_name,
+                patronymic,
+                profile_password
+            ) VALUES (
+                '00000000-0000-0000-0000-000000000001',
+                'wise@task-profile.local',
+                'Wise',
+                'Task',
+                'Profile',
+                '!'
+            ), 
+            (
+                '00000000-0000-0000-0000-000000000002',
+                'wise@task-task.local',
+                'Wise',
+                'Task',
+                'Task',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000003',
+                'wise@wise-plugin.local',
+                'Wise',
+                'Task',
+                'Plugin',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000004',
+                'wise@wise-gateway.local',
+                'Wise',
+                'Task',
+                'Gateway',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000005',
+                'wise@wise-frontend.local',
+                'Wise',
+                'Task',
+                'Frontend',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000006',
+                'wise@wise-graph.local',
+                'Wise',
+                'Task',
+                'Graph',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000007',
+                'wise@wise-event.local',
+                'Wise',
+                'Task',
+                'Event',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000008',
+                'wise@wise-search.local',
+                'Wise',
+                'Task',
+                'Search',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000009',
+                'wise@wise-ai.local',
+                'Wise',
+                'Task',
+                'Ai',
+                '!'
+            ),
+            (
+                '00000000-0000-0000-0000-000000000010',
+                'wise@wise-library.local',
+                'Wise',
+                'Task',
+                'Library',
+                '!'
+            )
+            ON CONFLICT (id) DO NOTHING;
+
+            INSERT INTO role_mapping (role, profile_id) 
+            VALUES
+            ('SERVICE', '00000000-0000-0000-0000-000000000001'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000002'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000003'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000004'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000005'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000006'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000007'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000008'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000009'),
+            ('SERVICE', '00000000-0000-0000-0000-000000000010')
+            ON CONFLICT (profile_id, role) DO NOTHING;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

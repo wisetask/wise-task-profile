@@ -25,7 +25,7 @@ public class GetProfileOperation {
         log.debug("Fetching profile: id={}", request.getProfileId());
         var profile = profileValidator.checkForExistence(request.getProfileId());
         log.debug("Profile found: id={}, email='{}', role={}",
-                profile.getId(), profile.getEmail(), profile.getProfileRole());
+                profile.getId(), profile.getEmail(), profile.getRoles());
 
         return GetProfileResponse.newBuilder()
                 .setProfile(profileMapper.toProfile(profile))

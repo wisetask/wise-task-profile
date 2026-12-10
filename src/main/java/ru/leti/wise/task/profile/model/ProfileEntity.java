@@ -4,10 +4,11 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
-import static jakarta.persistence.EnumType.STRING;
 
 @Data
 @Entity
@@ -30,10 +31,6 @@ public class ProfileEntity {
 
     private String patronymic;
 
-    @Enumerated(STRING)
-    @Column(name = "profile_role")
-    private Role profileRole;
-
     @Column(name = "is_external")
     private Boolean isExternal;
 
@@ -41,4 +38,13 @@ public class ProfileEntity {
     @Column(name = "created_at")
     private Instant createdAt;
 
+    @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<RoleMappingEntity> roles = new ArrayList<>();  
+
+    public void addRole(Role role){
+        RoleMappingEntity mapping = new RoleMappingEntity();
+        mapping.setRole(role);
+        mapping.setProfile(this);
+        this.roles.add(mapping);
+    }
 }

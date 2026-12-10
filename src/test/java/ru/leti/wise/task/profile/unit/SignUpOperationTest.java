@@ -21,6 +21,7 @@ import ru.leti.wise.task.profile.repository.ForbiddenWordRepository;
 import ru.leti.wise.task.profile.repository.ProfileRepository;
 import ru.leti.wise.task.profile.validation.ProfileValidator;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -69,7 +70,7 @@ public class SignUpOperationTest {
         assertEquals("Иван", profile.getFirstName());
         assertEquals("Иванов", profile.getLastName());
         assertEquals("Иванович", profile.getPatronymic());
-        assertEquals(ProfileOuterClass.Role.USER, profile.getProfileRole());
+        assertEquals(List.of(ProfileOuterClass.Role.USER), profile.getProfileRolesList());
     }
 
     @Test
