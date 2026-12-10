@@ -8,4 +8,7 @@
     <include file="v2.0_02-create-forbidden-words-table.xml" relativeToChangelogFile="true"/>
     <include file="v2.0_03-add-new-profile-fields.xml" relativeToChangelogFile="true"/>
     <include file="v2.0_04-create-system-profile.xml" relativeToChangelogFile="true"/>
+    <include file="v2.0_05-add_role_mapping_table.xml" relativeToChangelogFile="true"/>
+    <include file="v2.0_06-replace_role_from_profile_table.xml" relativeToChangelogFile="true"/>
+    <include file="v2.0_07-add_service_profiles.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

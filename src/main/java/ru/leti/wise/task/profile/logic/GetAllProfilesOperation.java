@@ -1,6 +1,7 @@
 package ru.leti.wise.task.profile.logic;
 
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Join;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
@@ -12,6 +13,7 @@ import ru.leti.wise.task.profile.ProfileGrpc.GetAllProfilesResponse;
 import ru.leti.wise.task.profile.mapper.ProfileMapper;
 import ru.leti.wise.task.profile.model.ProfileEntity;
 import ru.leti.wise.task.profile.model.Role;
+import ru.leti.wise.task.profile.model.RoleMappingEntity;
 import ru.leti.wise.task.profile.repository.ProfileRepository;
 
 import java.util.ArrayList;
@@ -66,8 +68,11 @@ public class GetAllProfilesOperation {
             if (filter.hasPatronymic())
                 predicates.add(cb.like(cb.lower(root.get("patronymic")), "%" + filter.getPatronymic().toLowerCase() + "%"));
             var roles = toRoles(filter.getProfileRoleList());
-            if (!roles.isEmpty())
-                predicates.add(root.get("profileRole").in(roles));
+            if (!roles.isEmpty()){
+                Join<ProfileEntity, RoleMappingEntity> rolesJoin = root.join("roles");
+                predicates.add(rolesJoin.get("role").in(roles));
+            }
+            query.distinct(true);
             query.orderBy(cb.desc(root.get("createdAt")));
             return cb.and(predicates.toArray(Predicate[]::new));
         };

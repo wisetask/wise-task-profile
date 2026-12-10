@@ -6,6 +6,7 @@ enum Role {
   USER = 0;
   AUTHOR = 1;
   ADMIN = 2;
+  SERVICE = 3;
 }
 
 message Profile {
@@ -15,7 +16,7 @@ message Profile {
   string first_name = 4;
   string last_name = 5;
   string patronymic = 6;
-  Role profile_role = 7;
+  repeated Role profile_roles = 7;
 }
 
 message ProfileStatistic {

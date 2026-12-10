@@ -40,14 +40,14 @@ public class SignUpOperation {
 
         ProfileEntity profile = profileMapper.toProfileEntity(signUpRequest.getProfile());
         profile.setId(UUID.randomUUID());
-        profile.setProfileRole(Role.USER);
+        profile.addRole(Role.USER);
         profile.setIsExternal(isExternal);
         if (!isExternal) {
             profile.setProfilePassword(BCrypt.hashpw(profile.getProfilePassword(), BCrypt.gensalt()));
         }
         profileRepository.save(profile);
         log.info("Profile created: id={}, email='{}', external={}, role={}",
-                profile.getId(), profile.getEmail(), profile.getIsExternal(), profile.getProfileRole());
+                profile.getId(), profile.getEmail(), profile.getIsExternal(), profile.getRoles());
         String welcomeHtml = templateLoader.loadTemplate(template);
         log.debug("Sending welcome email: id={}, email='{}'", profile.getId(), profile.getEmail());
         emailSender.sendEmail(profile.getEmail(), "Добро пожаловать на WiseTask", welcomeHtml);
